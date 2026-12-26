@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odp-duckdb"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "DuckDB integration for the Open Data Products SDK"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-dependencies = ["open-data-products>=1.0.0.dev1"]
+dependencies = ["open-data-products>=1.0.0.dev1", "duckdb>=1.4,<2"]
 
 [project.urls]
 Repository = "https://github.com/Open-Data-Product-Initiative/duckdb-integration"
@@ -29,6 +29,8 @@ odp_duckdb = ["plugin.json"]
 
 [tool.setuptools.data-files]
 "share/open-data-products/odp-duckdb/skills/odp-duckdb-setup" = ["skills/odp-duckdb-setup/SKILL.md"]
+"share/open-data-products/odp-duckdb/skills/odp-duckdb-inspect" = ["skills/odp-duckdb-inspect/SKILL.md"]
+"share/open-data-products/odp-duckdb/skills/odp-duckdb-inspect/assets" = ["skills/odp-duckdb-inspect/assets/orders.parquet"]
 
 [tool.maysano.plugin-build]
 native-modules = ["odp_duckdb.cli"]
