@@ -15,7 +15,9 @@ def test_installed_plugin():
     assert plugin["status"] == "declared"
     assert plugin["licensing"] == {"kind": "open"}
     assert all(cap["access"] == "open" for cap in plugin["capabilities"])
-    output = subprocess.check_output(["odp-duckdb", "setup", "--json"], text=True)
+    output = subprocess.check_output(
+        ["open-data-products", "duckdb", "setup", "--json"], text=True
+    )
     report = json.loads(output)
     assert report["ok"]
     assert report["capabilities"] == [cap["id"] for cap in plugin["capabilities"]]

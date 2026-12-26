@@ -3,26 +3,29 @@
 This free SDK extension inspects one local Parquet file and reports its ordered column names and DuckDB
 logical types, total row count, and observed date coverage for a selected column.
 
+## Use the skill
+
+Enable [`odp-duckdb-inspect`](skills/odp-duckdb-inspect/SKILL.md) in your agent host and ask:
+
+> Use $odp-duckdb-inspect to inspect orders.parquet. Report the schema, row count and date coverage for order_date.
+
+The skill calls `open-data-products duckdb inspect` with your files and explains
+the plugin's result. To try the bundled data, ask the skill to run its example.
+
 ## Install and verify
 
 From a checkout of this repository in a Python 3.12 environment, install the SDK
 revision with extension CLI roots and the integration together.
 
 ```sh
-python -m pip install "git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@5472a3d6d31e83344d84a3bfa200395173f95754" .
+python -m pip install "git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@ad07ef51cc6985e9c09bcee70838ccb333ecef8d" .
 open-data-products duckdb setup --json
 ```
 
 Skills are installed under `share/open-data-products/odp-duckdb/skills/` in the
 Python environment. Select the skill directory in your agent host.
 
-## Inspect a delivery
-
-From this checkout, run the example included in the inspection skill:
-
-```sh
-open-data-products duckdb inspect skills/odp-duckdb-inspect/assets/orders.parquet --date-column order_date --json
-```
+## Inspection details
 
 The example has four rows and three columns: `order_id` (INTEGER),
 `order_date` (DATE), and `amount` (DECIMAL(10,2)). Three rows have order dates,
