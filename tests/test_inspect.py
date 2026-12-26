@@ -2,6 +2,7 @@
 
 from importlib.metadata import distribution
 import json
+import shlex
 import subprocess
 
 import duckdb
@@ -16,27 +17,21 @@ def write_parquet(path, query):
     return path
 
 
-def test_packaged_example():
+def test_installed_skill_runs_the_plugin():
     dist = distribution("odp-duckdb")
-    (asset,) = [
-        item for item in dist.files if str(item).endswith("/assets/orders.parquet")
+    (skill_path,) = [
+        item
+        for item in dist.files
+        if item.name == "SKILL.md" and item.parent.name == "odp-duckdb-inspect"
     ]
-    file = dist.locate_file(asset)
-    result = subprocess.run(
-        [
-            "open-data-products",
-            "duckdb",
-            "inspect",
-            "assets/orders.parquet",
-            "--date-column",
-            "order_date",
-            "--json",
-        ],
-        cwd=file.parent.parent,
-        capture_output=True,
-        text=True,
-        check=True,
+    skill = dist.locate_file(skill_path)
+    example = (
+        skill.read_text(encoding="utf-8").split("```sh\n", 1)[1].split("\n```", 1)[0]
     )
+    command = shlex.split(example)
+    assert command[:3] == ["open-data-products", "duckdb", "inspect"]
+    result = subprocess.run(command, cwd=skill.parent, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == {
         "schema": [
             {"name": "order_id", "type": "INTEGER"},
@@ -123,7 +118,14 @@ def test_cli_input_error(tmp_path, input_name):
     (tmp_path / "corrupt").write_bytes(b"not parquet")
     write_parquet(tmp_path / "real.parquet", "select date '2025-01-01' as d")
     result = subprocess.run(
-        ["open-data-products", "duckdb", "inspect", str(tmp_path / input_name), "--date-column", "d"],
+        [
+            "open-data-products",
+            "duckdb",
+            "inspect",
+            str(tmp_path / input_name),
+            "--date-column",
+            "d",
+        ],
         capture_output=True,
         text=True,
     )
