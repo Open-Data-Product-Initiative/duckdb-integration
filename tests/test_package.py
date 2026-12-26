@@ -13,6 +13,8 @@ def test_installed_plugin():
         record for record in discover_plugins() if record["id"] == "odp-duckdb"
     ]
     assert plugin["status"] == "declared"
+    assert plugin["licensing"] == {"kind": "open"}
+    assert all(cap["access"] == "open" for cap in plugin["capabilities"])
     output = subprocess.check_output(["odp-duckdb", "setup", "--json"], text=True)
     report = json.loads(output)
     assert report["ok"]
@@ -31,3 +33,10 @@ def test_bundled_skills():
             dist.locate_file(relative).read_bytes()
             == (sources / name / "SKILL.md").read_bytes()
         )
+
+
+def test_sdk_root_help_uses_the_public_command():
+    output = subprocess.check_output(
+        ["open-data-products", "duckdb", "inspect", "--help"], text=True
+    )
+    assert "usage: open-data-products duckdb inspect" in output

@@ -6,7 +6,7 @@ description: Inspect one local Parquet delivery to report its column names and t
 Run this example from the installed skill directory:
 
 ```sh
-odp-duckdb inspect assets/orders.parquet --date-column order_date --json
+open-data-products duckdb inspect assets/orders.parquet --date-column order_date --json
 ```
 
 Expect four rows. Three orders have a date, from 2025-01-02 through 2025-02-10,
