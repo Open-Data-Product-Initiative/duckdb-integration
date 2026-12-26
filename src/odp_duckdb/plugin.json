@@ -19,6 +19,16 @@
         "cli",
         "skill"
       ]
+    },
+    {
+      "id": "odp-duckdb.inspect",
+      "description": "Inspect the schema, row count and date coverage of a local Parquet file.",
+      "access": "open",
+      "interfaces": [
+        "python",
+        "cli",
+        "skill"
+      ]
     }
   ]
 }
