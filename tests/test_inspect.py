@@ -24,7 +24,8 @@ def test_packaged_example():
     file = dist.locate_file(asset)
     result = subprocess.run(
         [
-            "odp-duckdb",
+            "open-data-products",
+            "duckdb",
             "inspect",
             "assets/orders.parquet",
             "--date-column",
@@ -122,7 +123,7 @@ def test_cli_input_error(tmp_path, input_name):
     (tmp_path / "corrupt").write_bytes(b"not parquet")
     write_parquet(tmp_path / "real.parquet", "select date '2025-01-01' as d")
     result = subprocess.run(
-        ["odp-duckdb", "inspect", str(tmp_path / input_name), "--date-column", "d"],
+        ["open-data-products", "duckdb", "inspect", str(tmp_path / input_name), "--date-column", "d"],
         capture_output=True,
         text=True,
     )

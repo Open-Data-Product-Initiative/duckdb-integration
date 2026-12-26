@@ -1,16 +1,16 @@
 # DuckDB integration for the Open Data Products SDK
 
-Inspect one local Parquet file and report its ordered column names and DuckDB
+This free SDK extension inspects one local Parquet file and reports its ordered column names and DuckDB
 logical types, total row count, and observed date coverage for a selected column.
 
 ## Install and verify
 
 From a checkout of this repository in a Python 3.12 environment, install the SDK
-revision with plugin discovery and the integration together.
+revision with extension CLI roots and the integration together.
 
 ```sh
-python -m pip install "git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@c89a48fe0d9e4e20c2d20f2704ab520b24589eb0" .
-odp-duckdb setup --json
+python -m pip install "git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@5472a3d6d31e83344d84a3bfa200395173f95754" .
+open-data-products duckdb setup --json
 ```
 
 Skills are installed under `share/open-data-products/odp-duckdb/skills/` in the
@@ -21,7 +21,7 @@ Python environment. Select the skill directory in your agent host.
 From this checkout, run the example included in the inspection skill:
 
 ```sh
-odp-duckdb inspect skills/odp-duckdb-inspect/assets/orders.parquet --date-column order_date --json
+open-data-products duckdb inspect skills/odp-duckdb-inspect/assets/orders.parquet --date-column order_date --json
 ```
 
 The example has four rows and three columns: `order_id` (INTEGER),

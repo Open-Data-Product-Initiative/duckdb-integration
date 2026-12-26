@@ -25,8 +25,8 @@ def setup_report():
     }
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(prog=PLUGIN_ID)
+def main(argv=None, *, prog=PLUGIN_ID):
+    parser = argparse.ArgumentParser(prog=prog)
     commands = parser.add_subparsers(dest="command", required=True)
     setup = commands.add_parser("setup", help="Check installed SDK discovery")
     setup.add_argument("--json", action="store_true", help="Emit JSON (default)")

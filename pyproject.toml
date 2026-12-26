@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odp-duckdb"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 description = "DuckDB integration for the Open Data Products SDK"
 readme = "README.md"
 license = "Apache-2.0"
@@ -20,6 +20,9 @@ odp-duckdb = "odp_duckdb.cli:main"
 
 [project.entry-points."open_data_products.plugins.v1"]
 odp-duckdb = "odp_duckdb:PLUGIN_DESCRIPTOR"
+
+[project.entry-points."open_data_products.cli.v1"]
+duckdb = "odp_duckdb.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
