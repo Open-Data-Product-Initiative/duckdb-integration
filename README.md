@@ -12,6 +12,8 @@ Enable [`odp-duckdb-inspect`](skills/odp-duckdb-inspect/SKILL.md) in your agent 
 The skill calls `open-data-products duckdb inspect` with your files and explains
 the plugin's result. To try the bundled data, ask the skill to run its example.
 
+Try the [daily depot scan delivery case](examples/customer-delivery/README.md) to run the customer’s checks on the first and revised deliveries.
+
 ## Install and verify
 
 From a checkout of this repository in a Python 3.12 environment, install the SDK
