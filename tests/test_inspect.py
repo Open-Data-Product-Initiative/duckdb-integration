@@ -26,7 +26,10 @@ def test_installed_skill_runs_the_plugin():
     ]
     skill = dist.locate_file(skill_path)
     example = (
-        skill.read_text(encoding="utf-8").split("```sh\n", 1)[1].split("\n```", 1)[0]
+        skill.read_text(encoding="utf-8")
+        .split("## Example\n", 1)[1]
+        .split("```sh\n", 1)[1]
+        .split("\n```", 1)[0]
     )
     command = shlex.split(example)
     assert command[:3] == ["open-data-products", "duckdb", "inspect"]

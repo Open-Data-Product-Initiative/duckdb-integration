@@ -1,21 +1,73 @@
 ---
 name: odp-duckdb-inspect
-description: Inspect one local Parquet delivery to report its column names and types, total row count, and observed date range for a selected date or timestamp column.
+description: Describe the ordered schema, row count and observed date range of one local Parquet file.
+license: Apache-2.0
+metadata:
+  version: 0.1.0
+  odps-display-name: Inspect a Parquet delivery
+  odps-status: experimental
+  odps-kind: skill
+  odps-scope: sdk
+  odps-source-type: external
+  odps-release-history: RELEASE-HISTORY.md
+  odps-domains: '[]'
+  odps-license: '"Apache-2.0"'
+  odps-owner: '"Open Data Product Initiative"'
+  odps-creators: '[]'
+  odps-maintainers: '[]'
+  odps-sdk: '{"package":"open-data-products","version_scheme":"pep440","constraint":">=1.0.0.dev1","evidence":null}'
+  odps-plugins: '[{"id":"odp-duckdb","store_plugin_id":"duckdb","required":true,"license_class":"open","installation_url":"https://github.com/Open-Data-Product-Initiative/duckdb-integration","details_url":"https://plugins.maysano.com/plugins/duckdb/"}]'
+  odps-dependencies: '[]'
+  odps-environments: '{"claude-code":{"evidence":null,"status":"untested","tested_versions":null},"codex":{"evidence":null,"status":"untested","tested_versions":null}}'
+  odps-effects: '["read"]'
+  odps-execution-paths: '["cli"]'
+  odps-workflow-paths: '[]'
+  odps-resources: '["assets/orders.parquet"]'
+  odps-catalog-url: https://raw.githubusercontent.com/Maysano/Professional-skills-and-workflows/main/catalog/index.json
 ---
 
-When the user supplies a Parquet file and date column, call the installed
-DuckDB plugin with those inputs. Use the user's file path in their workspace.
-For a request to run the example, run this command from the skill directory:
+# Inspect a Parquet delivery
+
+## Goal
+
+Describe the ordered schema, row count and observed date range of one local Parquet file.
+
+## Inputs
+
+Single local Parquet file and exact top-level DATE or TIMESTAMP column. Use the bundled example from this skill directory.
+
+## Checks for Claude and Codex
+
+**NOTE — Required: keep this section and mandatory Claude and Codex guidance:** Keep this shared guidance unchanged in every skill and workflow. Add task-specific checks after this block.
+
+Before starting, use your normal shell to check task inputs, the output location, and required SDK and plugins. If a required SDK or plugin is missing, explain its purpose and use the verified installation instructions in this skill with the user's authorization, then recheck it and resume the original task. If installation or compatibility is unknown, stop only the affected steps and report the blocker. Do not ask for or expose credentials.
+
+For each required commercial plugin, check whether the user already has a valid license. If not, guide them to purchase or obtain access through the verified product page. Do not purchase automatically or ask for license secrets. Optional plugins do not block unrelated tasks. For a declared Maysano store plugin, read https://plugins.maysano.com/api/plugin-index, match its `store_plugin_id` exactly, and show its `details_url`. If the index, ID or URL is unavailable, report the blocker; do not guess a link. A store listing does not establish installation compatibility or entitlement.
+
+### Task-specific checks
+
+Use Python 3.12. Verify `open-data-products duckdb setup --json` returns `ok: true`. If the SDK or odp-duckdb is missing, install the tested pair into the project environment, then repeat setup.
+
+```sh
+python -m pip install "git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@ad07ef51cc6985e9c09bcee70838ccb333ecef8d" "git+https://github.com/Open-Data-Product-Initiative/duckdb-integration.git@615f201e42fcf68aa8c3362d9d057fe6bf591c3f"
+``` For setup diagnostics see [odp-duckdb-setup](https://github.com/Open-Data-Product-Initiative/duckdb-integration/tree/main/skills/odp-duckdb-setup).
+
+## Steps
+
+Run inspect and read schema, row_count and date_coverage. Report dated and undated rows separately. Timestamp-with-time-zone bounds use UTC calendar dates.
+
+## Decisions and review
+
+Null bounds can indicate empty or all-null input. Bounds alone cannot establish that every date in an interval is present. Exit 2 reports a file or column error on stderr.
+
+## Output
+
+Return ordered column names and logical types, row count, non-null and null counts and inclusive date bounds.
+
+## Example
 
 ```sh
 open-data-products duckdb inspect assets/orders.parquet --date-column order_date --json
 ```
 
-Expect four rows. Three orders have a date, from 2025-01-02 through 2025-02-10,
-and one has a missing date.
-
-Report
-the row count separately from the number of dated records. Both bounds are
-null if the column has no observed dates. The bounds describe the earliest and
-latest observations; dates in between may be absent. Timezone-aware timestamps
-use UTC calendar dates. On exit code 2, read the error on stderr.
+The bundled file has four rows, three dated orders from 2025-01-02 to 2025-02-10 and one missing date.

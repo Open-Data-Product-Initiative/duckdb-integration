@@ -59,3 +59,15 @@ For the optional native build, run the reference checkout's
 `ODPI_REFERENCE_BUILD=1`. Standard source and wheel installs use public build tooling.
 
 License: Apache-2.0.
+
+## Assistant skills
+
+Choose a skill for the job. Each folder includes instructions for Codex and Claude Code.
+
+- [Check a daily Parquet batch](skills/odp-duckdb-check-delivery-day/SKILL.md) — Check whether every delivered row can be assigned to the day and volume declared in a dispatch notice.
+- [Check a Parquet delivery schema](skills/odp-duckdb-check-schema/SKILL.md) — Compare a Parquet delivery’s ordered names and DuckDB logical types with the recipient’s expected schema.
+- [Compare revised Parquet deliveries](skills/odp-duckdb-compare-revisions/SKILL.md) — Verify which schema, volume and date coverage checks a replacement Parquet file fixes.
+- [Inspect a Parquet delivery](skills/odp-duckdb-inspect/SKILL.md) — Describe the ordered schema, row count and observed date range of one local Parquet file.
+- [Set up DuckDB](skills/odp-duckdb-setup/SKILL.md) — Verify that the selected SDK environment discovers the DuckDB integration before running its workflows.
+
+From an installation built from this revision, copy the chosen folder from `$VIRTUAL_ENV/share/open-data-products/odp-duckdb/skills/` into the project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Copy the whole folder so the examples and release history travel with it.
